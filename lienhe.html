@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Liên hệ - Miette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mau-nen-toi: #1e0b0e;
+      --mau-do-ruou: #490f15;
+      --mau-nau-kem: #e0cabc;
+      --mau-kem-am: #feedd8;
+      --mau-trang-nga: #fffbf6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      font-family: 'Montserrat', sans-serif;
+    }
+    header {
+      background-color: var(--mau-nen-toi);
+      padding: 16px 50px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .logo { justify-self: start; display: flex; align-items: center; text-decoration: none; }
+    .logo img { height: 52px; width: auto; display: block; }
+    nav { justify-self: center; display: flex; gap: 24px; }
+    nav a { color: var(--mau-nau-kem); text-decoration: none; font-size: 18px; }
+    nav a:hover, nav a.active { color: var(--mau-kem-am); border-bottom: 1px solid var(--mau-kem-am); padding-bottom: 2px; }
+    .auth-link { justify-self: end; color: var(--mau-kem-am); text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--mau-do-ruou); padding-bottom: 3px; }
+
+    .contact-container {
+      max-width: 1140px;
+      margin: 54px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--mau-do-ruou);
+      margin-bottom: 14px;
+    }
+    .info-list {
+      list-style: none;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+    .map-frame {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--mau-nau-kem);
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 300px;
+      display: block;
+      border: 0;
+    }
+
+    .form-card {
+      background-color: #ffffff;
+      border: 1px solid var(--mau-nau-kem);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .form-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--mau-nen-toi);
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #c9b5a6;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+    }
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn-submit {
+      background-color: var(--mau-do-ruou);
+      color: var(--mau-trang-nga);
+      border: none;
+      padding: 11px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-reset {
+      background-color: var(--mau-kem-am);
+      color: var(--mau-nen-toi);
+      border: 1px solid var(--mau-do-ruou);
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: var(--mau-nen-toi);
+      color: var(--mau-nau-kem);
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="gioithieu.html" class="logo"><img src="logo.png" ></a>
+    <nav>
+      
+      <a href="gioithieu.html">Trang chủ</a>
+      <a href="sanpham.html">Sản Phẩm</a>
+	  <a href="giohang.html">Giỏ Hàng</a>
+      <a href="lienhe.html" class="active">Liên Hệ</a>
+    </nav>
+    <a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
+  </header>
+
+  <main class="contact-container">
+    <div class="contact-info">
+      <h1>Thông tin chi nhánh Miette</h1>
+      <ul class="info-list">
+        <li><b>Địa chỉ:</b> Cảng Đô Thị Nông (theo bản đồ bên dưới)</li>
+        <li><b>Contact:</b> 0912345678</li>
+        <li><b>Email:</b> Miettetiembanbanh@gmail.com</li>
+        <li><b>Giờ mở lò – Giờ đóng lò:</b> 5:00 – 18:00</li>
+      </ul>
+
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2788.3407256659307!2d106.6750510682446!3d10.78545987289556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f95aa3fe453%3A0xf0a4033b6c0c0748!2zQ-G6p20gxJDhu5MgVHLDrSBOaMOibg!5e0!3m2!1sen!2s!4v1794671972883!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>Form gửi quán</h2>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="hoten">Họ và tên</label>
+          <input id="hoten" type="text" placeholder="Nhập họ và tên" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="Nhập email" required>
+        </div>
+        <div class="field">
+          <label for="sdt">Số điện thoại</label>
+          <input id="sdt" type="tel" placeholder="Nhập số điện thoại" required>
+        </div>
+        <div class="field">
+          <label for="tieude">Tiêu đề</label>
+          <input id="tieude" type="text" placeholder="Nhập tiêu đề">
+        </div>
+        <div class="field">
+          <label for="khieunai">Nội dung cần khiếu nại</label>
+          <textarea id="khieunai" placeholder="Nhập nội dung cần khiếu nại hoặc góp ý..." required></textarea>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="btn-submit">Gửi</button>
+          <button type="reset" class="btn-reset">Soạn lại</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Miette. All rights reserved.</span>
+    <span>Miettetiembanbanh@gmail.com • 0912345678</span>
+  </footer>
+</body>
+</html>

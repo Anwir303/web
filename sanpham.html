@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sản phẩm - Miette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+	:root {
+	  --mau-nen-toi: #1e0b0e;
+	  --mau-do-ruou: #490f15;
+	  --mau-nau-kem: #e0cabc;
+	  --mau-kem-am: #feedd8;
+	  --mau-trang-nga: #fffbf6;}
+	* { margin: 0; padding: 0; box-sizing: border-box; }
+	body {
+	  background-color: var(--mau-nen-toi);
+	  color: var(--mau-trang-nga);
+	  font-family: 'Montserrat', sans-serif;}
+	  
+	header {
+	  background-color: var(--mau-nen-toi);
+	  padding: 16px 50px;
+	  display: grid;
+	  grid-template-columns: 1fr auto 1fr;
+	  align-items: center;
+	  border-bottom: 1px solid var(--mau-do-ruou);}
+	  
+	.logo { justify-self: start; display: flex; align-items: center; text-decoration: none; }
+	.logo img { height: 52px; width: auto; display: block; }
+	nav { justify-self: center; display: flex; gap: 24px; }
+	nav a { color: var(--mau-nau-kem); text-decoration: none; font-size: 18px; }
+	nav a:hover, nav a.active { color: var(--mau-kem-am); border-bottom: 1px solid var(--mau-kem-am); padding-bottom: 2px; }
+	.auth-link { justify-self: end; color: var(--mau-kem-am); text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--mau-do-ruou); padding-bottom: 3px; }
+
+	.menu-header {
+	  padding: 60px 24px 36px 24px;
+	  text-align: center;}
+	  
+	.menu-header h1 {
+	  font-family: 'Playfair Display', serif;
+	  font-size: 40px;
+	  font-weight: normal;
+	  color: var(--mau-kem-am);
+	  margin-bottom: 8px;}
+	  
+	.menu-header p {
+	  color: var(--mau-nau-kem);
+	  font-size: 14px;}
+
+	.menu-grid {
+	  max-width: 1180px;
+	  margin: 0 auto 60px auto;
+	  padding: 0 24px;
+	  display: grid;
+	  grid-template-columns: repeat(4, 1fr);
+	  gap: 22px;}
+	  
+	.cake-card {
+	  background-color: var(--mau-do-ruou);
+	  border: 1px solid rgba(224, 202, 188, 0.25);
+	  border-radius: 12px;
+	  overflow: hidden;
+	  display: flex;
+	  flex-direction: column;}
+	  
+	.cake-card img {
+	  width: 100%;
+	  height: 190px;
+	  object-fit: cover;
+	  display: block;}
+	  
+	.cake-body {
+	  padding: 16px;
+	  flex: 1;
+	  display: flex;
+	  flex-direction: column;
+	  justify-content: space-between;}
+	  
+	.cake-body h2 {
+	  font-family: 'Playfair Display', serif;
+	  font-size: 21px;
+	  color: var(--mau-trang-nga);
+	  margin-bottom: 6px;}
+	  
+	.cake-slogan {
+	  font-family: 'Playfair Display', serif;
+	  font-style: italic;
+	  font-size: 14px;
+	  color: var(--mau-kem-am);
+	  margin-bottom: 10px;
+	  min-height: 36px;}
+	  
+	.cake-ing {
+	  font-size: 12px;
+	  color: var(--mau-nau-kem);
+	  line-height: 1.5;
+	  border-top: 1px solid rgba(255, 251, 246, 0.15);
+	  padding-top: 10px;}
+	  
+
+	.ingredients-commit {
+	  background-color: var(--mau-trang-nga);
+	  color: var(--mau-nen-toi);
+	  padding: 56px 24px;
+	  text-align: center;}
+	  
+	.ingredients-commit h2 {
+	  font-family: 'Playfair Display', serif;
+	  font-size: 30px;
+	  color: var(--mau-do-ruou);
+	  margin-bottom: 16px;}
+	  
+	.ingredients-commit p {
+	  max-width: 780px;
+	  margin: 0 auto;
+	  font-size: 15px;
+	  line-height: 1.75;}
+	  
+
+	footer {
+	  background-color: var(--mau-nen-toi);
+	  color: var(--mau-nau-kem);
+	  padding: 28px 60px;
+	  border-top: 1px solid var(--mau-do-ruou);
+	  display: flex;
+	  justify-content: space-between;
+	  font-size: 13px;}
+  </style>
+</head>
+<body>
+  <header>
+	<a href="gioithieu.html" class="logo"><img src="logo.png" ></a>
+	<nav>
+	  
+	  <a href="gioithieu.html">Trang chủ</a>
+	  <a href="sanpham.html" class="active">Sản Phẩm</a>
+	  <a href="giohang.html">Giỏ Hàng</a>
+	  <a href="lienhe.html">Liên Hệ</a>
+	</nav>
+	<a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
+  </header>
+
+  <div class="menu-header">
+	<h1>Menu Miette</h1>
+	<p>CÓ FOOD CÙNG HƯỞNG, CÓ BẠN CÙNG CHEERS!</p>
+  </div>
+
+  <section class="menu-grid">
+	<div class="cake-card">
+	  <img src="sp1.jpg" >
+	  <div class="cake-body">
+		<h2>Tart trứng ngàn ‘love’</h2>
+		<p class="cake-slogan">Gửi triệu ‘love’ cho các ‘lốp’</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Sữa đặc, sữa, trứng</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp2.jpg" >
+	  <div class="cake-body">
+		<h2>Ssu peo</h2>
+		<p class="cake-slogan">Vỏ giòn xốp, kem vani thơm mịn</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Bột mì, trứng, hương vani, cream, sữa</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp4.jpg" >
+	  <div class="cake-body">
+		<h2>TiraMISSYOU</h2>
+		<p class="cake-slogan">Ngọt ngào tan chảy từng tầng kem</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Trứng, đường, kem tươi, ladyfinger layer</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp5.jpg" >
+	  <div class="cake-body">
+		<h2>Papparoti</h2>
+		<p class="cake-slogan">Chân phải bước tới cha, chân trái theo pappa</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Sữa, bột trắng, đường, trứng, cream cheese</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp8.jpg" >
+	  <div class="cake-body">
+		<h2>Brownie</h2>
+		<p class="cake-slogan">Đậm vị socola, dẻo ẩm bên trong</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Socola, cacao, bơ, trứng, đường</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp3.webp" >
+	  <div class="cake-body">
+		<h2>Canelé</h2>
+		<p class="cake-slogan">‘Ca-neo’ heo thì - eo thon ít béo</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Bột mì, hương vani, trứng, rượu Rum, sáp ong</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp6.jpg" >
+	  <div class="cake-body">
+		<h2>Pain au Chocolat</h2>
+		<p class="cake-slogan">Pảnh sợ-cô-la</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Men bánh, bột mì, socola, sữa, trứng</p>
+	  </div>
+	</div>
+
+	<div class="cake-card">
+	  <img src="sp7.jpg" >
+	  <div class="cake-body">
+		<h2>Croissant bơ tỏi</h2>
+		<p class="cake-slogan">CRồi-xong boy tở, ngon không kịp thở</p>
+		<p class="cake-ing"><b>Nguyên liệu:</b> Men nở khô, sữa, bơ, trứng, bột mì, tỏi</p>
+	  </div>
+	</div>
+  </section>
+
+  <section class="ingredients-commit">
+	<h2>Cam kết đầu vào nguyên liệu</h2>
+	<p>Miette cam kết sử dụng nguyên liệu có nguồn gốc rõ ràng, tươi mới mỗi ngày và được tuyển chọn kỹ lưỡng trước khi đưa vào làm bánh, đảm bảo an toàn thực phẩm và giữ trọn hương vị tự nhiên cho từng mẻ bánh.</p>
+  </section>
+
+  <footer>
+	<span>© 2026 Miette. All rights reserved.</span>
+	<span>Giờ mở lò – Giờ đóng lò: 5:00 – 18:00</span>
+  </footer>
+</body>
+</html>

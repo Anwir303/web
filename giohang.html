@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Giỏ hàng - Miette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Abigan';
+      src: url('fonts/Abigan-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'GalleryModern';
+      src: url('fonts/Gallery-Modern.ttf') format('truetype');
+    }
+
+    :root {
+      --mau-nen-toi: #1e0b0e;
+      --mau-do-ruou: #490f15;
+      --mau-nau-kem: #e0cabc;
+      --mau-kem-am: #feedd8;
+      --mau-trang-nga: #fffbf6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--mau-nen-toi);
+      color: var(--mau-trang-nga);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+ 
+    header {
+      background-color: var(--mau-nen-toi);
+      padding: 16px 50px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--mau-do-ruou);
+    }
+
+    .logo {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      justify-self: center;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--mau-nau-kem);
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--mau-kem-am);
+      border-bottom: 1px solid var(--mau-kem-am);
+      padding-bottom: 2px;
+    }
+
+    .auth-link {
+      justify-self: end;
+      color: var(--mau-kem-am);
+      text-decoration: none;
+      font-size: 18px;
+      border-bottom: 1px solid var(--mau-do-ruou);
+      padding-bottom: 3px;
+    }
+
+ 
+    .cart-banner {
+      padding: 50px 24px 28px 24px;
+      text-align: center;
+    }
+
+    .cart-banner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: normal;
+      color: var(--mau-kem-am);
+      margin-bottom: 8px;
+    }
+
+    .cart-banner p {
+      font-size: 14px;
+      color: var(--mau-nau-kem);
+    }
+
+  
+    .cart-container {
+      max-width: 1180px;
+      margin: 0 auto 70px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .cart-table-box {
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-x: auto;
+    }
+
+    .cart-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cart-top-bar h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--mau-do-ruou);
+    }
+
+    .btn-clear-all {
+      background: transparent;
+      border: 1px solid var(--mau-do-ruou);
+      color: var(--mau-do-ruou);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-clear-all:hover {
+      background-color: var(--mau-do-ruou);
+      color: var(--mau-trang-nga);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--mau-do-ruou);
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--mau-nau-kem);
+    }
+
+    td {
+      padding: 16px 8px;
+      border-bottom: 1px solid rgba(30, 11, 14, 0.12);
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-info img {
+      width: 66px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background-color: var(--mau-kem-am);
+    }
+
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--mau-nen-toi);
+      margin-bottom: 3px;
+    }
+
+    .item-note {
+      font-size: 12px;
+      font-style: italic;
+      color: #5a4347;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #b9a293;
+      border-radius: 6px;
+      background-color: #ffffff;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 32px;
+      border: none;
+      background-color: var(--mau-kem-am);
+      color: var(--mau-nen-toi);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--mau-nau-kem);
+    }
+
+    .qty-input {
+      width: 52px;
+      height: 32px;
+      border: none;
+      border-left: 1px solid #d8c7bc;
+      border-right: 1px solid #d8c7bc;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      text-align: center;
+      color: var(--mau-nen-toi);
+      background-color: #ffffff;
+    }
+
+    .price-text {
+      font-weight: 500;
+      color: var(--mau-do-ruou);
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: transparent;
+      border: none;
+      color: #8c2d37;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--mau-nen-toi);
+    }
+
+    .empty-cart a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background-color: var(--mau-do-ruou);
+      color: var(--mau-trang-nga);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+  
+    .order-box {
+      background-color: var(--mau-do-ruou);
+      border: 1px solid rgba(224, 202, 188, 0.3);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .order-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: normal;
+      color: var(--mau-kem-am);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(254, 237, 216, 0.2);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--mau-nau-kem);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 22px 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(254, 237, 216, 0.25);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--mau-kem-am);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group > label {
+      display: block;
+      font-size: 13px;
+      color: var(--mau-kem-am);
+      margin-bottom: 6px;
+    }
+
+    .form-group input[type="text"],
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--mau-nau-kem);
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--mau-nau-kem);
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .radio-group input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .btn-confirm {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 20px;
+      background-color: var(--mau-kem-am);
+      color: var(--mau-nen-toi);
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-confirm:hover {
+      background-color: var(--mau-trang-nga);
+    }
+
+    .order-message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .continue-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      color: var(--mau-nau-kem);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .continue-link:hover {
+      color: var(--mau-kem-am);
+      text-decoration: underline;
+    }
+
+ 
+    footer {
+      background-color: var(--mau-nen-toi);
+      color: var(--mau-nau-kem);
+      padding: 28px 60px;
+      border-top: 1px solid var(--mau-do-ruou);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="gioithieu.html" class="logo">
+      <img src="logo.png" alt="Logo Miette">
+    </a>
+    <nav>
+     
+      <a href="gioithieu.html">Trang chủ</a>
+      <a href="sanpham.html">Sản Phẩm</a>
+	  <a href="giohang.html" class="active">Giỏ Hàng</a>
+      <a href="lienhe.html">Liên Hệ</a>
+      
+    </nav>
+    <a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
+  </header>
+
+  <section class="cart-banner">
+    <h1>Giỏ hàng của bạn</h1>
+    <p>CÓ FOOD CÙNG HƯỞNG, CÓ BẠN CÙNG CHEERS!</p>
+  </section>
+
+  <main class="cart-container">
+    <!-- DANH SÁCH MÓN TRONG GIỎ -->
+    <div class="cart-table-box">
+      <div class="cart-top-bar">
+        <h2>Danh sách bánh đã chọn</h2>
+        <button type="button" class="btn-clear-all" id="btnClearAll">Xóa tất cả</button>
+      </div>
+
+      <table id="cartTable">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <tr data-price="45000">
+            <td>
+              <div class="item-info">
+                <img src="sp1.jpg" >
+                <div>
+                  <div class="item-name">Tart trứng ngàn ‘love’</div>
+                  <div class="item-note">Gửi triệu ‘love’ cho các ‘lốp’</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">45.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">90.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+
+          <tr data-price="35000">
+            <td>
+              <div class="item-info">
+                <img src="sp2.jpg">
+                <div>
+                  <div class="item-name">Ssu peo</div>
+                  <div class="item-note">Vỏ giòn xốp, kem vani thơm mịn</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">35.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">35.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+
+          <tr data-price="50000">
+            <td>
+              <div class="item-info">
+                <img src="sp3.webp" >
+                <div>
+                  <div class="item-name">Canelé</div>
+                  <div class="item-note">‘Ca-neo’ heo thì - eo thon ít béo</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">50.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">50.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+		  
+		  <tr data-price="35000">
+            <td>
+              <div class="item-info">
+                <img src="sp4.jpg">
+                <div>
+                  <div class="item-name">TiraMISSYOU</div>
+                  <div class="item-note">miss you không thể nào cai cai</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">35.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">35.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+		  
+		  <tr data-price="25000">
+            <td>
+              <div class="item-info">
+                <img src="sp5.jpg" >
+                <div>
+                  <div class="item-name">Papparoti</div>
+                  <div class="item-note">‘Chân phải bước tới cha, chân trái theo pappa</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">25.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">25.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+		  
+		  <tr data-price="35000">
+            <td>
+              <div class="item-info">
+                <img src="sp6.jpg" >
+                <div>
+                  <div class="item-name">Pain au Chocolat</div>
+                  <div class="item-note">Pảnh sợ-cô-la</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">35.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">35.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+		  
+		  <tr data-price="20000">
+            <td>
+              <div class="item-info">
+                <img src="sp7.jpg" >
+                <div>
+                  <div class="item-name">Croissant bơ tỏi</div>
+                  <div class="item-note">CRồi-xong boy tở, ngon không kịp thở</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">20.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0>
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">20.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+		  
+		  <tr data-price="30000">
+            <td>
+              <div class="item-info">
+                <img src="sp8.jpg" >
+                <div>
+                  <div class="item-name">Brownie</div>
+                  <div class="item-note">bờ rao nờ người iêu em</div>
+                </div>
+              </div>
+            </td>
+            <td class="price-text unit-price">30.000đ</td>
+            <td>
+              <div class="qty-control">
+                <button type="button" class="qty-btn btn-minus">-</button>
+                <input type="number" class="qty-input" value="0" min="0">
+                <button type="button" class="qty-btn btn-plus">+</button>
+              </div>
+            </td>
+            <td class="price-text line-total">30.000đ</td>
+            <td><button type="button" class="btn-remove">Xóa</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="empty-cart" id="emptyCart" style="display: none;">
+        <p>Giỏ hàng của bạn hiện đang trống.</p>
+        <a href="sanpham.html">Quay lại chọn bánh</a>
+      </div>
+    </div>
+
+    <!-- XÁC NHẬN ĐẶT HÀNG -->
+    <div class="order-box">
+      <h2>Xác nhận đặt hàng</h2>
+
+      <div class="summary-row">
+        <span id="subtotalLabel">Tạm tính (4 bánh)</span>
+        <span id="subtotalValue">175.000đ</span>
+      </div>
+      <div class="summary-row">
+        <span>Phí giao bánh</span>
+        <span id="shippingValue">20.000đ</span>
+      </div>
+      <div class="summary-total">
+        <span>Tổng thanh toán</span>
+        <span id="grandTotalValue">195.000đ</span>
+      </div>
+
+      <form id="orderForm" action="#" method="post">
+        <div class="form-group">
+          <label for="receiver">Người nhận &amp; Số điện thoại</label>
+          <input id="receiver" type="text" placeholder="VD: Bảo Nguyên - 0912345678" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Địa chỉ nhận bánh</label>
+          <input id="address" type="text" placeholder="Nhập địa chỉ giao hàng" required>
+        </div>
+
+        <div class="form-group">
+          <label for="slot">Khung giờ lấy / giao bánh (Mở lò 5:00 – 18:00)</label>
+          <select id="slot">
+            <option>Sáng sớm (07:00 – 09:00)</option>
+            <option>Giữa ngày (10:00 – 14:00)</option>
+            <option>Chiều mát (15:00 – 17:30)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Phương thức thanh toán</label>
+          <div class="radio-group">
+            <label><input type="radio" name="pay" value="COD" checked> Thanh toán khi nhận bánh (COD)</label>
+            <label><input type="radio" name="pay" value="Chuyển khoản"> Chuyển khoản / Ví điện tử</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-confirm">Xác nhận đặt hàng</button>
+      </form>
+
+      <div class="order-message" id="orderMessage"></div>
+
+      <a href="sanpham.html" class="continue-link">← Tiếp tục chọn thêm bánh trong Menu</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Miette. All rights reserved.</span>
+    <span>Giờ mở lò – Giờ đóng lò: 5:00 – 18:00</span>
+  </footer>
+
+  <script>
+    const PHI_GIAO_MAC_DINH = 20000;
+    const cartBody = document.getElementById("cartBody");
+    const cartTable = document.getElementById("cartTable");
+    const emptyCart = document.getElementById("emptyCart");
+    const subtotalLabel = document.getElementById("subtotalLabel");
+    const subtotalValue = document.getElementById("subtotalValue");
+    const shippingValue = document.getElementById("shippingValue");
+    const grandTotalValue = document.getElementById("grandTotalValue");
+    const orderForm = document.getElementById("orderForm");
+    const orderMessage = document.getElementById("orderMessage");
+
+    function dinhDangTien(so) {
+      return Number(so || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function capNhatTongTien(choPhepRong = false) {
+      const rows = cartBody.querySelectorAll("tr");
+      let tongSoLuong = 0;
+      let tamTinh = 0;
+
+      rows.forEach((row) => {
+        const donGia = parseInt(row.dataset.price, 10) || 0;
+        const input = row.querySelector(".qty-input");
+        const rawVal = input.value.trim();
+
+        let soLuong = 0;
+        if (rawVal === "" && choPhepRong) {
+          soLuong = 0;
+        } else {
+          soLuong = parseInt(rawVal, 10);
+          if (isNaN(soLuong) || soLuong < 0) {
+            soLuong = 0;
+            if (!choPhepRong) {
+              input.value = 0;
+            }
+          }
+        }
+
+        const thanhTien = donGia * soLuong;
+        row.querySelector(".line-total").textContent = dinhDangTien(thanhTien);
+        tongSoLuong += soLuong;
+        tamTinh += thanhTien;
+      });
+
+      const coSanPham = rows.length > 0;
+      cartTable.style.display = coSanPham ? "table" : "none";
+      emptyCart.style.display = coSanPham ? "none" : "block";
+
+      const phiGiao = coSanPham ? PHI_GIAO_MAC_DINH : 0;
+      const tongCong = tamTinh + phiGiao;
+
+      subtotalLabel.textContent = `Tạm tính (${tongSoLuong} bánh)`;
+      subtotalValue.textContent = dinhDangTien(tamTinh);
+      shippingValue.textContent = dinhDangTien(phiGiao);
+      grandTotalValue.textContent = dinhDangTien(tongCong);
+    }
+
+    cartBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr");
+      if (!row) return;
+      const input = row.querySelector(".qty-input");
+	  
+      let current = parseInt(input.value, 10);
+	  if (isNaN(current) || current < 0) current = 0;
+
+      if (e.target.classList.contains("btn-plus")) {
+        input.value = current + 1;
+        capNhatTongTien(false);
+      } else if (e.target.classList.contains("btn-minus")) { 
+        input.value = Math.max(0, current - 1);
+        capNhatTongTien(false);
+      } else if (e.target.classList.contains("btn-remove")) {
+        row.remove();
+        capNhatTongTien(false);
+      }
+    });
+
+    cartBody.addEventListener("input", (e) => {
+      if (e.target.classList.contains("qty-input")) {
+        capNhatTongTien(true);
+      }
+    });
+
+    cartBody.addEventListener("change", (e) => {
+      if (e.target.classList.contains("qty-input")) {
+        capNhatTongTien(false);
+      }
+    });
+
+    cartBody.addEventListener("blur", (e) => {
+      if (e.target.classList.contains("qty-input")) {
+        capNhatTongTien(false);
+      }
+    }, true);
+
+    document.getElementById("btnClearAll").addEventListener("click", () => {
+      cartBody.innerHTML = "";
+      capNhatTongTien(false);
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      capNhatTongTien(false);
+
+      if (cartBody.querySelectorAll("tr").length === 0) {
+        orderMessage.style.display = "block";
+        orderMessage.textContent = "Giỏ hàng đang trống, hãy chọn ít nhất 1 món bánh trước khi đặt.";
+        return;
+      }
+
+      const receiver = document.getElementById("receiver").value.trim();
+      const slot = document.getElementById("slot").value;
+      const pay = document.querySelector('input[name="pay"]:checked').value;
+
+      orderMessage.style.display = "block";
+      orderMessage.innerHTML = `
+        <b>Đã ghi nhận đơn đặt hàng!</b><br>
+        Người nhận: ${receiver}<br>
+        Khung giờ: ${slot}<br>
+        Thanh toán: ${pay} • Tổng: <b>${grandTotalValue.textContent}</b>
+      `;
+    });
+
+    capNhatTongTien(false);
+  </script>
+
+</body>
+</html>

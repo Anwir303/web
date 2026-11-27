@@ -241,60 +241,97 @@
 	  display: block;}
 
 	/* VỀ CHÚNG TÔI (OUR STORY) */
+/* VỀ CHÚNG TÔI (OUR STORY) */
 	.story-section {
 	  position: relative;
-	  min-height: 520px;
-	  padding: 70px 60px;
-	  background: url('story-bg.jpg') center/cover no-repeat;
+	  min-height: 460px;
+	  margin-top: 24px;
+	  background-color: var(--mau-nen-toi);
 	  display: flex;
 	  align-items: center;
 	  justify-content: space-between;
-	  gap: 32px;}
+	  gap: 28px;
+	  overflow: hidden;
+	}
 
 	.story-card {
 	  position: relative;
 	  z-index: 2;
-	  max-width: 500px;
+	  flex: 0 0 460px;
+	  max-width: 460px;
 	  background-color: var(--mau-trang-nga);
 	  color: var(--mau-nen-toi);
-	  padding: 36px;
+	  padding: 28px 32px;
+	  margin: 36px 0 36px 48px;
 	  border-radius: 12px;
 	}
 
 	.story-card .brand-title {
 	  font-family: 'Playfair Display', serif;
-	  font-size: 32px;
+	  font-size: 30px;
 	  color: var(--mau-do-ruou);
-	  margin-bottom: 8px;}
+	  margin-bottom: 6px;
+	}
 
 	.story-card h2 {
 	  font-family: 'Playfair Display', serif;
-	  font-size: 22px;
+	  font-size: 20px;
 	  font-weight: normal;
-	  margin-bottom: 14px;}
+	  margin-bottom: 10px;
+	}
 
 	.story-card p {
-	  font-size: 14px;
-	  line-height: 1.65;
-	  margin-bottom: 16px;}
+	  font-size: 13.5px;
+	  line-height: 1.55;
+	  margin-bottom: 12px;
+	}
 
 	.btn-story {
 	  display: inline-block;
-	  margin-top: 8px;
-	  padding: 10px 22px;
+	  margin-top: 4px;
+	  padding: 9px 20px;
 	  background-color: var(--mau-do-ruou);
 	  color: var(--mau-trang-nga);
 	  text-decoration: none;
 	  border-radius: 6px;
-	  font-size: 14px;}
+	  font-size: 13.5px;
+	}
+
+	.story-right {
+	  position: relative;
+	  flex: 1;
+	  height: 440px;
+	  margin: 36px 48px 36px 0;
+	  border-radius: 14px;
+	  overflow: hidden;
+	}
+
+	.story-right img {
+	  width: 100%;
+	  height: 100%;
+	  object-fit: cover;
+	  display: block;
+	}
+
+	.story-right::after {
+	  content: "";
+	  position: absolute;
+	  inset: 0;
+	  background: linear-gradient(to top, rgba(30, 11, 14, 0.72), rgba(30, 11, 14, 0.12));
+	  z-index: 1;
+	}
 
 	.story-watermark {
-	  position: relative;
+	  position: absolute;
+	  right: 28px;
+	  bottom: 20px;
 	  z-index: 2;
 	  font-family: 'Playfair Display', serif;
-	  font-size: 56px;
+	  font-size: 48px;
 	  color: var(--mau-trang-nga);
-	  letter-spacing: 3px;}
+	  letter-spacing: 3px;
+	  line-height: 1;
+	}
 
 	/* --- ĐĂNG KÝ NHẬN TIN & FOOTER --- */
 	.newsletter-box {
@@ -406,7 +443,7 @@
 	  <img src="logo.png" alt="Logo bánh su Miette">
 	</a>
 	<nav>
-	  <a href="gioithieu.html"> <class="active"> Trang chủ</a>
+	  <a href="gioithieu.html" class="active"> Trang chủ</a>
 	  <a href="sanpham.html">Sản Phẩm</a>
 	  <a href="giohang.html">Giỏ Hàng</a>
 	  <a href="lienhe.html">Liên Hệ</a>
@@ -431,8 +468,6 @@
   
   
   
- 
-
 
  
   <section class="featured-section">
@@ -457,7 +492,7 @@
 	  </div>
 
 	  <div class="product-card">
-		<img src="sp3.webp" >
+		<img src="sp3.WEBP" >
 		<div class="card-overlay">
 		  <h3>Canelé</h3>
 			<p>‘Ca-neo’ heo thì - eo thon ít béo</p>
@@ -484,17 +519,20 @@
 	</div>
   </section>
 
-	 <section class="story-section">
-	<div class="story-card">
-	  <div class="brand-title">Miette</div>
-	  <h2>Miette mến chào người nhà,</h2>
-	  <p>Miette là ‘đứa con tinh thần’, là tình yêu đã được chúng mình ấp ủ từ lâu cho bánh trái. Với chúng mình, Miette không chỉ là tiệm bánh mới nổi với những khay bánh nóng hổi, mà còn là chốn nương thân cho lũ bạn mỗi buổi tụ tập và là bờ vai cho mấy lần chạy deadline đầy chông gai!</p>
-	  <p><b>Sứ mệnh Miette:</b> Với tầm nhìn ‘tái cơ cấu’ vị thế của những chiếc bánh trong một xã hội vốn vội vã, chúng mình luôn nỗ lực cải thiện hương vị và tạo ra những vị bánh khó quên, đến mức thực khách phải giật mình thổn thức khi thưởng thức!</p>
-	  <a href="gioithieu.html" class="btn-story">Hiểu thêm về chúng tôi →</a>
-	</div>
-	<div class="story-watermark">OUR STORY</div>
-  </section>
+<section class="story-section">
+    <div class="story-card">
+      <div class="brand-title">Miette</div>
+      <h2>Miette mến chào người nhà,</h2>
+      <p>Miette là ‘đứa con tinh thần’, là tình yêu đã được chúng mình ấp ủ từ lâu cho bánh trái. Với chúng mình, Miette không chỉ là tiệm bánh mới nổi với những khay bánh nóng hổi, mà còn là chốn nương thân cho lũ bạn mỗi buổi tụ tập và là bờ vai cho mấy lần chạy deadline đầy chông gai!</p>
+      <p><b>Sứ mệnh Miette:</b> Với tầm nhìn ‘tái cơ cấu’ vị thế của những chiếc bánh trong một xã hội vốn vội vã, chúng mình luôn nỗ lực cải thiện hương vị và tạo ra những vị bánh khó quên, đến mức thực khách phải giật mình thổn thức khi thưởng thức!</p>
 
+    </div>
+
+    <div class="story-right">
+      <img src="ourstory.jpg" >
+      <div class="story-watermark">OUR STORY</div>
+    </div>
+  </section>
   
  
   <section class="newsletter-box">

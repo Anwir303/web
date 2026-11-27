@@ -34,6 +34,39 @@
 	nav a:hover, nav a.active { color: var(--mau-kem-am); border-bottom: 1px solid var(--mau-kem-am); padding-bottom: 2px; }
 	.auth-link { justify-self: end; color: var(--mau-kem-am); text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--mau-do-ruou); padding-bottom: 3px; }
 
+
+	.imgbg {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  object-fit: cover;
+	  z-index: 1;}
+
+	.overlay {
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background-color: rgba(30, 11, 14, 0.58);
+	  z-index: 2;}
+
+	.img-content {
+	  position: relative;
+	  z-index: 3;
+	  padding: 20px;
+	  max-width: 820px;}
+
+	.img-sub-top {
+	  font-size: 13px;
+	  letter-spacing: 3px;
+	  text-transform: uppercase;
+	  color: var(--mau-nau-kem);
+	  margin-bottom: 14px;}
+
+	  
 	.menu-header {
 	  padding: 60px 24px 36px 24px;
 	  text-align: center;}
@@ -142,10 +175,15 @@
 	<a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
   </header>
 
-  <div class="menu-header">
-	<h1>Menu Miette</h1>
-	<p>CÓ FOOD CÙNG HƯỞNG, CÓ BẠN CÙNG CHEERS!</p>
-  </div>
+
+  <div class = " 
+  <div class="imgbg"> <img src="banner.jpg"></div>
+  <div class="overlay"> </div>
+	  
+  <div class="img-content"> 
+	  <p class="img-sub-top">  </p>
+	  <h1>  Menu Miette CÓ FOOD CÙNG HƯỞNG, CÓ BẠN CÙNG CHEERS!</h1></div>
+  
 
   <section class="menu-grid">
 	<div class="cake-card">

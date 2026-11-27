@@ -5,232 +5,639 @@
   <title>Sản phẩm - Miette</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-	:root {
-	  --mau-nen-toi: #1e0b0e;
-	  --mau-do-ruou: #490f15;
-	  --mau-nau-kem: #e0cabc;
-	  --mau-kem-am: #feedd8;
-	  --mau-trang-nga: #fffbf6;}
-	* { margin: 0; padding: 0; box-sizing: border-box; }
-	body {
-	  background-color: var(--mau-nen-toi);
-	  color: var(--mau-trang-nga);
-	  font-family: 'Montserrat', sans-serif;}
-	  
-	header {
-	  background-color: var(--mau-nen-toi);
-	  padding: 16px 50px;
-	  display: grid;
-	  grid-template-columns: 1fr auto 1fr;
-	  align-items: center;
-	  border-bottom: 1px solid var(--mau-do-ruou);}
-	  
-	.logo { justify-self: start; display: flex; align-items: center; text-decoration: none; }
-	.logo img { height: 52px; width: auto; display: block; }
-	nav { justify-self: center; display: flex; gap: 24px; }
-	nav a { color: var(--mau-nau-kem); text-decoration: none; font-size: 18px; }
-	nav a:hover, nav a.active { color: var(--mau-kem-am); border-bottom: 1px solid var(--mau-kem-am); padding-bottom: 2px; }
-	.auth-link { justify-self: end; color: var(--mau-kem-am); text-decoration: none; font-size: 18px; border-bottom: 1px solid var(--mau-do-ruou); padding-bottom: 3px; }
+    @font-face {
+      font-family: 'Abigan';
+      src: url('fonts/Abigan-Regular.ttf') format('truetype');
+    }
 
+    @font-face {
+      font-family: 'GalleryModern';
+      src: url('fonts/Gallery-Modern.ttf') format('truetype');
+    }
 
-	
+    :root {
+      --mau-nen-toi: #1e0b0e;
+      --mau-do-ruou: #490f15;
+      --mau-nau-kem: #e0cabc;
+      --mau-kem-am: #feedd8;
+      --mau-trang-nga: #fffbf6;
+    }
 
-	  
-	.menu-header {
-	  padding: 60px 24px 36px 24px;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--mau-nen-toi);
+      color: var(--mau-trang-nga);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    header {
+      background-color: var(--mau-nen-toi);
+      padding: 16px 50px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--mau-do-ruou);
+    }
+
+    .logo {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      justify-self: center;
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--mau-nau-kem);
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--mau-kem-am);
+      border-bottom: 1px solid var(--mau-kem-am);
+      padding-bottom: 2px;
+    }
+
+    .auth-link {
+      justify-self: end;
+      color: var(--mau-kem-am);
+      text-decoration: none;
+      font-size: 18px;
+      border-bottom: 1px solid var(--mau-do-ruou);
+      padding-bottom: 3px;
+    }
+
+    /* Banner hình tĩnh giống khung trang chủ */
+    .sp-banner {
+      position: relative;
+      width: 100%;
+      height: 75vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sp-banner img.banner-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .sp-banner-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(30, 11, 14, 0.52);
+      z-index: 2;
+    }
+
+    .sp-banner-content {
+      position: relative;
+      z-index: 3;
+      padding: 20px;
+    }
+
+    .menu-header {
+      padding: 76px 24px 48px 24px;
+      text-align: center;
+    }
+
+    .menu-header h1 {
+      font-family: 'GalleryModern', 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 500;
+      color: var(--mau-kem-am);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-header p {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--mau-nau-kem);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    /* Tách lưới rộng thoáng hơn */
+    .menu-grid {
+      max-width: 1240px;
+      margin: 0 auto 88px auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .cake-card {
+      background-color: var(--mau-do-ruou);
+      border: 1px solid rgba(224, 202, 188, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .cake-card:hover {
+      transform: translateY(-10px);
+      background-color: #63161e;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55), 0 0 18px rgba(254, 237, 216, 0.14);
+      border-color: var(--mau-kem-am);
+    }
+
+    .cake-img-wrap {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .cake-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .cake-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(1.12);
+    }
+
+    .cake-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.3s ease;
+    }
+
+    .cake-card:hover .cake-body {
+      background-color: rgba(255, 251, 246, 0.06);
+    }
+
+    .cake-body h2 {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--mau-trang-nga);
+      margin-bottom: 8px;
+      transition: color 0.25s ease;
+    }
+
+    .cake-card:hover .cake-body h2 {
+      color: var(--mau-kem-am);
+    }
+
+    .cake-slogan {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--mau-nau-kem);
+      margin-bottom: 14px;
+      min-height: 40px;
+      transition: color 0.25s ease;
+    }
+
+    .cake-card:hover .cake-slogan {
+      color: var(--mau-trang-nga);
+    }
+
+    .cake-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--mau-kem-am);
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 251, 246, 0.18);
+      padding-top: 12px;
+    }
+
+    /* Hộp chi tiết khi bấm vào thẻ bánh */
+    .cake-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .cake-modal-backdrop.open {
+      display: flex;
+    }
+
+    .cake-modal {
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      max-width: 460px;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--mau-do-ruou);
+    }
+
+    .cake-modal img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cake-modal-content {
+      padding: 22px;
+    }
+
+    .cake-modal-content h2 {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--mau-do-ruou);
+      margin-bottom: 6px;
+    }
+
+    .cake-modal-slogan {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #5a4347;
+      margin-bottom: 14px;
+    }
+
+    .cake-modal-price {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--mau-do-ruou);
+      margin-bottom: 10px;
+    }
+
+    .cake-modal-ing {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .btn-close-modal {
+      background-color: var(--mau-do-ruou);
+      color: var(--mau-trang-nga);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .ingredients-commit {
+      background-color: var(--mau-trang-nga);
+      color: var(--mau-nen-toi);
+      padding: 68px 24px;
+      text-align: center;
+    }
+
+    .ingredients-commit h2 {
+      font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--mau-do-ruou);
+      margin-bottom: 16px;
+    }
+
+    .ingredients-commit p {
+      max-width: 780px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+	.newsletter-box {
+	  background-color: var(--mau-do-ruou);
+	  padding: 48px 24px;
 	  text-align: center;}
-	  
-	.menu-header h1 {
+
+	.newsletter-box h2 {
 	  font-family: 'Playfair Display', serif;
-	  font-size: 40px;
+	  font-size: 28px;
 	  font-weight: normal;
 	  color: var(--mau-kem-am);
-	  margin-bottom: 8px;}
-	  
-	.menu-header p {
+	  margin-bottom: 10px;}
+
+	.newsletter-box p {
+	  font-size: 14px;
 	  color: var(--mau-nau-kem);
+	  margin-bottom: 22px;}
+
+	.newsletter-form input {
+	  padding: 11px 16px;
+	  width: 280px;
+	  max-width: 80%;
+	  border: none;
+	  border-radius: 4px;
 	  font-size: 14px;}
 
-	.menu-grid {
-	  max-width: 1180px;
-	  margin: 0 auto 60px auto;
-	  padding: 0 24px;
-	  display: grid;
-	  grid-template-columns: repeat(4, 1fr);
-	  gap: 22px;}
-	  
-	.cake-card {
-	  background-color: var(--mau-do-ruou);
-	  border: 1px solid rgba(224, 202, 188, 0.25);
-	  border-radius: 12px;
-	  overflow: hidden;
-	  display: flex;
-	  flex-direction: column;}
-	  
-	.cake-card img {
-	  width: 100%;
-	  height: 190px;
-	  object-fit: cover;
-	  display: block;}
-	  
-	.cake-body {
-	  padding: 16px;
-	  flex: 1;
-	  display: flex;
-	  flex-direction: column;
-	  justify-content: space-between;}
-	  
-	.cake-body h2 {
-	  font-family: 'Playfair Display', serif;
-	  font-size: 21px;
-	  color: var(--mau-trang-nga);
-	  margin-bottom: 6px;}
-	  
-	.cake-slogan {
-	  font-family: 'Playfair Display', serif;
-	  font-style: italic;
-	  font-size: 14px;
+	.newsletter-form button {
+	  padding: 11px 22px;
+	  background-color: var(--mau-nen-toi);
 	  color: var(--mau-kem-am);
-	  margin-bottom: 10px;
-	  min-height: 36px;}
-	  
-	.cake-ing {
-	  font-size: 12px;
-	  color: var(--mau-nau-kem);
-	  line-height: 1.5;
-	  border-top: 1px solid rgba(255, 251, 246, 0.15);
-	  padding-top: 10px;}
-	  
+	  border: 1px solid var(--mau-kem-am);
+	  border-radius: 4px;
+	  font-size: 14px;
+	  cursor: pointer;}
 
-	.ingredients-commit {
-	  background-color: var(--mau-trang-nga);
-	  color: var(--mau-nen-toi);
-	  padding: 56px 24px;
-	  text-align: center;}
-	  
-	.ingredients-commit h2 {
-	  font-family: 'Playfair Display', serif;
-	  font-size: 30px;
-	  color: var(--mau-do-ruou);
-	  margin-bottom: 16px;}
-	  
-	.ingredients-commit p {
-	  max-width: 780px;
-	  margin: 0 auto;
-	  font-size: 15px;
-	  line-height: 1.75;}
-	  
-
-	footer {
+	.site-footer {
 	  background-color: var(--mau-nen-toi);
 	  color: var(--mau-nau-kem);
-	  padding: 28px 60px;
-	  border-top: 1px solid var(--mau-do-ruou);
+	  padding: 52px 60px 28px 60px;
+	  border-top: 1px solid var(--mau-do-ruou);}
+
+	.footer-top {
+	  max-width: 1160px;
+	  margin: 0 auto 36px auto;
+	  display: grid;
+	  grid-template-columns: 1.4fr 1fr 1fr;
+	  gap: 40px;}
+
+	.footer-brand img {
+	  height: 46px;
+	  width: auto;
+	  margin-bottom: 14px;
+	  display: block;}
+
+	.footer-brand p {
+	  font-size: 13.5px;
+	  line-height: 1.65;
+	  color: var(--mau-nau-kem);
+	  margin-bottom: 16px;
+	  max-width: 340px;}
+
+	.social-links {
+	  display: flex;
+	  gap: 16px;}
+
+	.social-links a {
+	  color: var(--mau-kem-am);
+	  text-decoration: none;
+	  font-size: 13px;
+	  border-bottom: 1px solid var(--mau-do-ruou);
+	  padding-bottom: 2px;}
+
+	.footer-col h3 {
+	  font-size: 13px;
+	  letter-spacing: 2px;
+	  text-transform: uppercase;
+	  color: var(--mau-kem-am);
+	  margin-bottom: 16px;}
+
+	.footer-col ul {
+	  list-style: none;}
+
+	.footer-col ul li {
+	  margin-bottom: 10px;
+	  font-size: 13.5px;}
+
+	.footer-col ul li a {
+	  color: var(--mau-nau-kem);
+	  text-decoration: none;}
+
+	.footer-bottom {
+	  max-width: 1160px;
+	  margin: 0 auto;
+	  padding-top: 20px;
+	  border-top: 1px solid rgba(224, 202, 188, 0.2);
 	  display: flex;
 	  justify-content: space-between;
-	  font-size: 13px;}
+	  align-items: center;
+	  font-size: 12.5px;
+	  color: var(--mau-nau-kem);}
   </style>
 </head>
 <body>
   <header>
-	<a href="gioithieu.html" class="logo"><img src="logo.png" ></a>
-	<nav>
-	  
-	  <a href="gioithieu.html">Trang chủ</a>
-	  <a href="sanpham.html" class="active">Sản Phẩm</a>
-	  <a href="giohang.html">Giỏ Hàng</a>
-	  <a href="lienhe.html">Liên Hệ</a>
-	</nav>
-	<a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
+    <a href="gioithieu.html" class="logo"><img src="logo.png" ></a>
+    <nav>
+      <a href="gioithieu.html">Trang chủ</a>
+      <a href="sanpham.html" class="active">Sản Phẩm</a>
+      <a href="giohang.html">Giỏ Hàng</a>
+      <a href="lienhe.html">Liên Hệ</a>
+    </nav>
+    <a href="dangnhap.html" class="auth-link">Đăng nhập / Đăng ký</a>
   </header>
 
-
-  
-  
-  <section class="menu-grid">
-	<div class="cake-card">
-	  <img src="sp1.jpg" >
-	  <div class="cake-body">
-		<h2>Tart trứng ngàn ‘love’</h2>
-		<p class="cake-slogan">Gửi triệu ‘love’ cho các ‘lốp’</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Sữa đặc, sữa, trứng</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp2.jpg" >
-	  <div class="cake-body">
-		<h2>Ssu peo</h2>
-		<p class="cake-slogan">Vỏ giòn xốp, kem vani thơm mịn</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Bột mì, trứng, hương vani, cream, sữa</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp4.jpg" >
-	  <div class="cake-body">
-		<h2>TiraMISSYOU</h2>
-		<p class="cake-slogan">Ngọt ngào tan chảy từng tầng kem</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Trứng, đường, kem tươi, ladyfinger layer</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp5.jpg" >
-	  <div class="cake-body">
-		<h2>Papparoti</h2>
-		<p class="cake-slogan">Chân phải bước tới cha, chân trái theo pappa</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Sữa, bột trắng, đường, trứng, cream cheese</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp8.jpg" >
-	  <div class="cake-body">
-		<h2>Brownie</h2>
-		<p class="cake-slogan">Đậm vị socola, dẻo ẩm bên trong</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Socola, cacao, bơ, trứng, đường</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp3.webp" >
-	  <div class="cake-body">
-		<h2>Canelé</h2>
-		<p class="cake-slogan">‘Ca-neo’ heo thì - eo thon ít béo</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Bột mì, hương vani, trứng, rượu Rum, sáp ong</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp6.jpg" >
-	  <div class="cake-body">
-		<h2>Pain au Chocolat</h2>
-		<p class="cake-slogan">Pảnh sợ-cô-la</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Men bánh, bột mì, socola, sữa, trứng</p>
-	  </div>
-	</div>
-
-	<div class="cake-card">
-	  <img src="sp7.jpg" >
-	  <div class="cake-body">
-		<h2>Croissant bơ tỏi</h2>
-		<p class="cake-slogan">CRồi-xong boy tở, ngon không kịp thở</p>
-		<p class="cake-ing"><b>Nguyên liệu:</b> Men nở khô, sữa, bơ, trứng, bột mì, tỏi</p>
-	  </div>
-	</div>
+  <section class="sp-banner">
+    <img src="banner.jpg" class="banner-img">
+    <div class="sp-banner-overlay"></div>
+    <div class="sp-banner-content">
+      <div class="menu-header">
+        <h1>Menu Miette</h1>
+        <p>CÓ FOOD CÙNG HƯỞNG, CÓ BẠN CÙNG CHEERS!</p>
+      </div>
+    </div>
   </section>
+ <br>
+  <section class="menu-grid">
+    <div class="cake-card" data-price="45.000đ" data-ing="Sữa đặc, sữa, trứng">
+      <div class="cake-img-wrap"><img src="sp1.jpg" ></div>
+      <div class="cake-body">
+        <h2>Tart trứng ngàn ‘love’</h2>
+        <p class="cake-slogan">Gửi triệu ‘love’ cho các ‘lốp’</p>
+        <p class="cake-price">45.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="35.000đ" data-ing="Bột mì, trứng, hương vani, cream, sữa">
+      <div class="cake-img-wrap"><img src="sp2.jpg" ></div>
+      <div class="cake-body">
+        <h2>Ssu peo</h2>
+        <p class="cake-slogan">Vỏ giòn xốp, kem vani thơm mịn</p>
+        <p class="cake-price">35.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="55.000đ" data-ing="Trứng, đường, kem tươi, ladyfinger layer">
+      <div class="cake-img-wrap"><img src="sp4.jpg" ></div>
+      <div class="cake-body">
+        <h2>TiraMISSYOU</h2>
+        <p class="cake-slogan">Ngọt ngào tan chảy từng tầng kem</p>
+        <p class="cake-price">55.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="40.000đ" data-ing="Sữa, bột trắng, đường, trứng, cream cheese">
+      <div class="cake-img-wrap"><img src="sp5.jpg" ></div>
+      <div class="cake-body">
+        <h2>Papparoti</h2>
+        <p class="cake-slogan">Chân phải bước tới cha, chân trái theo pappa</p>
+        <p class="cake-price">40.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="45.000đ" data-ing="Socola, cacao, bơ, trứng, đường">
+      <div class="cake-img-wrap"><img src="sp8.jpg" ></div>
+      <div class="cake-body">
+        <h2>Brownie</h2>
+        <p class="cake-slogan">Đậm vị socola, dẻo ẩm bên trong</p>
+        <p class="cake-price">45.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="50.000đ" data-ing="Bột mì, hương vani, trứng, rượu Rum, sáp ong">
+      <div class="cake-img-wrap"><img src="sp3.webp" ></div>
+      <div class="cake-body">
+        <h2>Canelé</h2>
+        <p class="cake-slogan">‘Ca-neo’ heo thì - eo thon ít béo</p>
+        <p class="cake-price">50.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="42.000đ" data-ing="Men bánh, bột mì, socola, sữa, trứng">
+      <div class="cake-img-wrap"><img src="sp6.jpg" ></div>
+      <div class="cake-body">
+        <h2>Pain au Chocolat</h2>
+        <p class="cake-slogan">Pảnh sợ-cô-la</p>
+        <p class="cake-price">42.000đ</p>
+      </div>
+    </div>
+
+    <div class="cake-card" data-price="45.000đ" data-ing="Men nở khô, sữa, bơ, trứng, bột mì, tỏi">
+      <div class="cake-img-wrap"><img src="sp7.jpg" ></div>
+      <div class="cake-body">
+        <h2>Croissant bơ tỏi</h2>
+        <p class="cake-slogan">CRồi-xong boy tở, ngon không kịp thở</p>
+        <p class="cake-price">45.000đ</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cake-modal-backdrop" id="cakeModal">
+    <div class="cake-modal">
+      <img id="modalImg" src="" >
+      <div class="cake-modal-content">
+        <h2 id="modalTitle"></h2>
+        <p class="cake-modal-slogan" id="modalSlogan"></p>
+        <p class="cake-modal-price" id="modalPrice"></p>
+        <p class="cake-modal-ing" id="modalIng"></p>
+        <button type="button" class="btn-close-modal" id="btnCloseModal">Đóng</button>
+      </div>
+    </div>
+  </div>
 
   <section class="ingredients-commit">
-	<h2>Cam kết đầu vào nguyên liệu</h2>
-	<p>Miette cam kết sử dụng nguyên liệu có nguồn gốc rõ ràng, tươi mới mỗi ngày và được tuyển chọn kỹ lưỡng trước khi đưa vào làm bánh, đảm bảo an toàn thực phẩm và giữ trọn hương vị tự nhiên cho từng mẻ bánh.</p>
+    <h2>Cam kết đầu vào nguyên liệu</h2>
+    <p>Miette cam kết sử dụng nguyên liệu có nguồn gốc rõ ràng, tươi mới mỗi ngày và được tuyển chọn kỹ lưỡng trước khi đưa vào làm bánh, đảm bảo an toàn thực phẩm và giữ trọn hương vị tự nhiên cho từng mẻ bánh.</p>
   </section>
 
-  <footer>
-	<span>© 2026 Miette. All rights reserved.</span>
-	<span>Giờ mở lò – Giờ đóng lò: 5:00 – 18:00</span>
+ 
+  <script>
+    const modal = document.getElementById("cakeModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSlogan = document.getElementById("modalSlogan");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalIng = document.getElementById("modalIng");
+    const btnCloseModal = document.getElementById("btnCloseModal");
+
+    document.querySelectorAll(".cake-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        modalImg.src = card.querySelector("img").getAttribute("src");
+        modalTitle.textContent = card.querySelector("h2").textContent;
+        modalSlogan.textContent = card.querySelector(".cake-slogan").textContent;
+        modalPrice.textContent = "Giá tiền: " + card.dataset.price;
+        modalIng.innerHTML = "<b>Nguyên liệu:</b> " + card.dataset.ing;
+        modal.classList.add("open");
+      });
+    });
+
+    btnCloseModal.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+  </script>
+  
+    <section class="newsletter-box">
+	<h2>Trải nghiệm vị bánh mới đầu tiên</h2>
+	<p>Nhận thông tin ra mắt sản phẩm mới và ưu đãi độc quyền từ Miette</p>
+	<form class="newsletter-form" action="#" method="post">
+	  <input type="email" placeholder="Nhập email của bạn" required>
+	  <button type="submit">Đăng ký</button>
+	</form>
+  </section>
+
+  <footer class="site-footer">
+	<div class="footer-top">
+	  <div class="footer-brand">
+		<img src="logo.png" alt="Logo Miette">
+		<p>Miette hy vọng gửi đến cho bạn mảnh tình gói gọn trong từng mẻ bánh. Mong rằng trong mỗi lần ghé quán, bạn sẽ ôm trọn được mọi tâm huyết của chúng mình qua từng lát cắt.</p>
+		<div class="social-links">
+		  <a href="#">Instagram</a>
+		  <a href="#">Facebook</a>
+		  <a href="#">TikTok</a>
+		</div>
+	  </div>
+
+	  <div class="footer-col">
+		<h3>Điều hướng</h3>
+		<ul>
+		  <li><a href="index.html">Trang chủ</a></li>
+		  <li><a href="sanpham.html">Sản phẩm (Menu 8 món)</a></li>
+		  <li><a href="gioithieu.html">Về chúng tôi</a></li>
+		  <li><a href="lienhe.html">Liên hệ &amp; Khiếu nại</a></li>
+		  <li><a href="dangnhap.html">Đăng nhập / Đăng ký</a></li>
+		</ul>
+	  </div>
+
+	  <div class="footer-col">
+		<h3>Thông tin quán</h3>
+		<ul>
+		  <li>TP. Hồ Chí Minh, Việt Nam</li>
+		  <li><b>Giờ mở lò – Giờ đóng lò:</b> 5:00 – 18:00</li>
+		  <li>Miettetiembanbanh@gmail.com</li>
+		  <li>Contact: 0912345678</li>
+		</ul>
+	  </div>
+	</div>
+
+	<div class="footer-bottom">
+	  <span>© 2026 Miette. All rights reserved.</span>
+	  <span>Có Food cùng hưởng, có bạn cùng Cheers!</span>
+	  <span>Crafted with love in Saigon</span>
+	</div>
   </footer>
+
 </body>
 </html>
